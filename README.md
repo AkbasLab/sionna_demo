@@ -119,4 +119,5 @@ flowchart LR
 
 * **pyAerial Python API:** Exposes bit-accurate `cuPHY` CUDA kernels to Python using NumPy and CuPy arrays, supporting CUDA Array Interface interoperability with PyTorch and Numba for AI/ML training and link-level simulation.
 * **Aerial Data Lake Interface:** Streams real-time uplink I/Q samples and FAPI metadata from the O-DU into a database (such as ClickHouse) for offline debugging, KPI analysis, and dataset generation.
+<img width="1836" height="1130" alt="6g-ecosystem" src="https://github.com/user-attachments/assets/81c5ce0b-f460-4e11-97db-b178d84d985d" />
 
