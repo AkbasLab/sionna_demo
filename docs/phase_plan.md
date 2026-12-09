@@ -119,3 +119,24 @@ flowchart TB
    * `trajectory.parquet` (`timestamp`, `uav_id`, `lat`, `lon`, `alt`, `vx`, `vy`, `vz`, `los_flag`)
    * `channel_trace.npz` (`timestamp`, `link_id`, `delay_ns`, `doppler_hz`, `path_gain_db`, `cir_matrix`)
    * `ran_kpm.jsonl` (`slot`, `ue_id`, `rsrp`, `sinr`, `mcs`, `bler`, `throughput_mbps`)
+
+
+# AI Integration in 5G/6G RAN Components
+
+AI-RAN requires integrating AI algorithms into the RAN components responsible for the targeted functions. The implementation location depends on the protocol layer, timing requirements and functional split. The component names below follow established 5G and O-RAN architectures; their use in 6G remains subject to evolving specifications.
+
+| Component | Relevant functions | Potential AI integration |
+|---|---|---|
+| **Distributed Unit (DU)** | PHY processing, MAC scheduling and link adaptation | Channel estimation and prediction, modulation and coding selection, resource allocation |
+| **Radio Unit (RU)** | Radio-frequency processing and lower-PHY functions | Beamforming and interference suppression, depending on the functional split |
+| **Centralized Unit (CU)** | RRC, PDCP and connection management | Mobility optimization, measurement configuration and traffic steering |
+| **Near-real-time RIC (O-RAN)** | Optimization through supported RAN interfaces | xApps for interference coordination, resource policies and mobility optimization |
+| **Non-real-time RIC / SMO (O-RAN)** | Longer-term optimization, policy and model management | rApps, model training, deployment and energy optimization |
+
+For **channel estimation, link adaptation and beamforming**, the primary implementation targets are the **DU and RU**:
+
+- **Channel estimation:** typically integrated into receiver PHY processing in the DU; implementation can differ with the functional split.
+- **Link adaptation:** typically integrated into the DU's MAC scheduling logic.
+- **Beamforming:** implemented across the DU and RU according to where beam weights are calculated and applied.
+
+RIC applications can support optimization through exposed interfaces. Fast PHY and MAC decisions generally require integration directly into the corresponding RAN processing software.
