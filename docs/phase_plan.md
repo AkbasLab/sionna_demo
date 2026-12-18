@@ -14,7 +14,7 @@ To avoid CPU, RAM, and VRAM bottlenecks—and to respect real-time vs. offline t
 | **Tower B** | Dell Precision Tower | **3D Physics & Channel Generator** | CARLA-Air, NVIDIA Sionna / Sionna RT, OpenNTN |
 | **Tower C** | Dell Precision Tower | **AI Training & Experiment Orchestrator** | PyTorch / TensorFlow, RLlib / Stable-Baselines3, MLflow / Weights & Biases |
 | **Node 4** | NVIDIA Jetson Orin | **Airborne Edge / AI-RAN Controller** | JetPack, TensorRT, FlexRIC (Near-RT RIC), E2 xApps & E3-style dApps |
-| **Node 5** | NVIDIA Jetson Nano | **UAV / IoT Payload Endpoint** | Lightweight Linux, Python Telemetry/Video Streamer, Simulated UE Client |
+| **Node 5** | NVIDIA Jetson Orin | **UAV / IoT Payload Endpoint** | Lightweight Linux, Python Telemetry/Video Streamer, Simulated UE Client |
 
 ---
 
@@ -36,12 +36,12 @@ flowchart TB
 
     subgraph Tier2["Tier 2: Real-Time RAN Emulation & Edge AI Control (Tower A + Jetsons)"]
         direction LR
-        NANO["<b>Jetson Nano (Node 5)</b><br/>UAV Sensor / Video<br/>Payload Traffic"]
+        ORIN["<b>Jetson Orin (Node 5)</b><br/>UAV Sensor / Video<br/>Payload Traffic"]
         NS3["<b>ns3-ntn-toolkit (Tower A)</b><br/>Packet-Level SAGIN<br/>& Slicing Simulation"]
         OAI["<b>OpenAirInterface + Free5GC (Tower A)</b><br/>5G NTN gNB (RFSimulator)<br/>& Core Network"]
         ORIN["<b>Jetson Orin (Node 4)</b><br/>FlexRIC Near-RT RIC +<br/>TensorRT E2 xApps / E3 dApps"]
 
-        NANO <-->|"User Plane (UDP/IP)"| OAI
+        ORIN <-->|"User Plane (UDP/IP)"| OAI
         OAI <-->|"E2 KPM / Control (<100 ms)"| ORIN
         OAI <-->|"E3-Style Telemetry / Inference (<10 ms)"| ORIN
         NS3 <-->|"E2 / MARL Interface"| ORIN
@@ -63,7 +63,7 @@ flowchart TB
 | **Phase 1** | **Cluster Networking & Containerization** | All Nodes | Configure static IPs, passwordless SSH, Docker + NVIDIA Container Toolkit, NTP time sync, and a shared NFS/SMB storage mount on Tower A (500 GB RAM) for datasets. |
 | **Phase 2** | **System-Level NTN Baseline (`ns3-ntn-toolkit`)** | Tower A | Build `ns3-ntn-toolkit` (ns-3.49), run `ntn-constellation`, `ntn-cho`, and `ntn-sagin` examples, and verify automated CSV/JSON KPI logging. |
 | **Phase 3** | **5G NTN Software RAN & Core (OAI + Free5GC)** | Tower A | Deploy Free5GC containers and OpenAirInterface (3GPP Rel-17 NTN branch in `RFSimulator` mode); verify end-to-end UE registration, ping, and iPerf3 throughput. |
-| **Phase 4** | **Edge Node & Payload Bring-Up** | Jetson Orin, Jetson Nano | Flash JetPack + TensorRT on Jetson Orin; configure Jetson Nano as a traffic generator streaming real telemetry/video packets across the OAI + Free5GC tunnel. |
+| **Phase 4** | **Edge Node & Payload Bring-Up** | Jetson Orin, Jetson Orin | Flash JetPack + TensorRT on Jetson Orin; configure Jetson Orin as a traffic generator streaming real telemetry/video packets across the OAI + Free5GC tunnel. |
 
 ---
 
